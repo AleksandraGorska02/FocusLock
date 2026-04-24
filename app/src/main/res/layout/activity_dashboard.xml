@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Daily Usage"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:id="@+id/tv_ig_app_timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Instagram: 0 / 30 min"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:background="#EEE"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tv_ig_shorts_timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="IG Shorts: 0 / 15 min"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:background="#EEE"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:id="@+id/tv_yt_app_timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="YouTube: 0 / 60 min"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:background="#EEE"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tv_yt_shorts_timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="YT Shorts: 0 / 20 min"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:background="#EEE"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:id="@+id/tv_fb_app_timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Facebook: 0 / 30 min"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:background="#EEE"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tv_fb_shorts_timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FB Shorts: 0 / 10 min"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:background="#EEE"/>
+
+        <Button
+            android:id="@+id/btn_reconfigure"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Modify Limits"
+            android:backgroundTint="#D32F2F"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+</ScrollView>
