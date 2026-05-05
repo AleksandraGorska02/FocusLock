@@ -55,10 +55,13 @@ public class DashboardActivity extends AppCompatActivity {
         if (enteredPassword.equals(savedPassword)) {
             // Password Correct: Go to Config Screen
             Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
+
+            // NEW: Add a flag so MainActivity knows we came from the unlocked Dashboard
+            intent.putExtra("from_dashboard", true);
+
             startActivity(intent);
-            finish(); // Close dashboard so pressing 'Back' doesn't return here immediately
+            finish();
         } else {
-            // Password Incorrect
             Toast.makeText(this, "Incorrect Password!", Toast.LENGTH_SHORT).show();
         }
     }

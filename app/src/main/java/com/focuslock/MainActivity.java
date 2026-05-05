@@ -25,6 +25,19 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // --- NEW ROUTING LOGIC ---
+        SharedPreferences prefs = getSharedPreferences("FocusLockSettings", MODE_PRIVATE);
+        boolean fromDashboard = getIntent().getBooleanExtra("from_dashboard", false);
+
+        // If the app is already set up (has a password) AND we didn't just unlock it from the dashboard
+        if (prefs.contains("master_password") && !fromDashboard) {
+            // Send them straight to the Dashboard
+            startActivity(new Intent(this, DashboardActivity.class));
+            finish(); // Close MainActivity so the back button doesn't bring them here
+            return;   // Stop running the rest of the onCreate code
+        }
+
         setContentView(R.layout.activity_main);
 
         // 1. Initialize Views
