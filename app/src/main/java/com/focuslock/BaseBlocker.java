@@ -11,8 +11,8 @@ import android.widget.Toast;
 
 public abstract class BaseBlocker {
 
-    protected AccessibilityService service;
-    protected Context context;
+    public AccessibilityService service;
+    public Context context;
 
     // ANTI-SPAM VARIABLES
     private long lastBlockTime = 0;
@@ -38,7 +38,7 @@ public abstract class BaseBlocker {
     }
 
     // CHANGED: Returns TRUE if we actually blocked something
-    protected boolean checkBlockingRules(String enableKey, String usedKey, String limitKey, boolean isSubFeature) {
+    public boolean checkBlockingRules(String enableKey, String usedKey, String limitKey, boolean isSubFeature) {
         // 1. Cooldown Check: Don't block again if we just blocked 2 seconds ago
         if (System.currentTimeMillis() - lastBlockTime < 2000) {
             return false;
@@ -66,7 +66,7 @@ public abstract class BaseBlocker {
         return false;
     }
 
-    protected void showToast(String message) {
+    public void showToast(String message) {
         // Anti-Spam: Only show toast every 5 seconds
         if (System.currentTimeMillis() - lastToastTime < 5000) return;
 

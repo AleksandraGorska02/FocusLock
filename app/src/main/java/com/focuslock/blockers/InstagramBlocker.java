@@ -14,7 +14,7 @@ public class InstagramBlocker extends BaseBlocker {
     private boolean inReelsTab = false;
 
     // Helper class to store our absolute truths
-    private class IGState {
+    class IGState {
         boolean isHomeSelected = false;
         boolean isReelsSelected = false;
         boolean isImmersiveReels = false; // Tracks the fullscreen viewer
@@ -69,7 +69,7 @@ public class InstagramBlocker extends BaseBlocker {
     }
 
     // This scans the screen looking for navigation buttons AND fullscreen icons
-    private void scanTree(AccessibilityNodeInfo node, IGState state) {
+    void scanTree(AccessibilityNodeInfo node, IGState state) {
         if (node == null) return;
 
         if (node.isVisibleToUser()) {

@@ -90,8 +90,8 @@ public class DashboardActivity extends AppCompatActivity {
                 prefs.getInt("limit_fb_app", 0));
 
         setTimerText(R.id.tv_fb_shorts_timer, "FB Reels",
-                prefs.getInt("used_fb_shorts", 0),
-                prefs.getInt("limit_fb_shorts", 0));
+                prefs.getInt("used_fb_reels", 0),
+                prefs.getInt("limit_fb_reels", 0));
     }
 
     private void setTimerText(int textViewId, String label, int used, int limit) {
