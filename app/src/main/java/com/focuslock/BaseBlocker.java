@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 import android.widget.Toast;
@@ -68,11 +69,14 @@ public abstract class BaseBlocker {
 
     public void showToast(String message) {
         // Anti-Spam: Only show toast every 5 seconds
-        if (System.currentTimeMillis() - lastToastTime < 5000) return;
+        Log.d("TOAST", "showToast:1 ");
+        if (SystemClock.elapsedRealtime() - lastToastTime < 5000) return;
 
-        lastToastTime = System.currentTimeMillis();
+        lastToastTime = SystemClock.elapsedRealtime();
         new Handler(Looper.getMainLooper()).post(() ->
-                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         );
+        Log.d("TOAST", "showToast:1 ");
     }
 }
