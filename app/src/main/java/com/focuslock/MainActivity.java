@@ -2,6 +2,7 @@ package com.focuslock; // Ensure this matches your package name!
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Paint;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -60,6 +61,13 @@ public class MainActivity extends AppCompatActivity {
 
         // 2. Load Saved Data
         loadSavedData();
+
+        applySwitchLogic(swYtApp, etYtApp);
+        applySwitchLogic(swYtShorts, etYtShorts);
+        applySwitchLogic(swIgApp, etIgApp);
+        applySwitchLogic(swIgShorts, etIgShorts);
+        applySwitchLogic(swFbApp, etFbApp);
+        applySwitchLogic(swFbReels, etFbReels);
 
         // 3. Save Logic
         btnSave.setOnClickListener(v -> saveLimits());
@@ -127,6 +135,28 @@ public class MainActivity extends AppCompatActivity {
             return Integer.parseInt(text);
         } catch (NumberFormatException e) {
             return 0;
+        }
+    }
+
+    private void applySwitchLogic(Switch toggleSwitch, EditText linkedInput) {
+        // Initial state update based on loaded data
+        updateInputVisuals(toggleSwitch.isChecked(), linkedInput);
+
+        // Listen for changes
+        toggleSwitch.setOnCheckedChangeListener((buttonView, isChecked) ->
+                updateInputVisuals(isChecked, linkedInput)
+        );
+    }
+
+    private void updateInputVisuals(boolean isChecked, EditText input) {
+        if (isChecked) {
+            input.setEnabled(true);
+            input.setAlpha(1.0f);
+            input.setPaintFlags(input.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
+        } else {
+            input.setEnabled(false);
+            input.setAlpha(0.4f); // Dimmed look
+            input.setPaintFlags(input.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG); // Cross out
         }
     }
 }

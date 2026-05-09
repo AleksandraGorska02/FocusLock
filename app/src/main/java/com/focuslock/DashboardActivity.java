@@ -3,6 +3,7 @@ package com.focuslock;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.InputType;
@@ -31,6 +32,7 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        updateDashboardVisuals();
         // This runs every time the screen becomes visible
         updateTimers();
     }
@@ -117,5 +119,39 @@ public class DashboardActivity extends AppCompatActivity {
         // Format: "Instagram: 5 / 30 min"
         String text = String.format("%s: %d / %d min", label, used, limit);
         tv.setText(text);
+    }
+
+    private void updateDashboardVisuals() {
+        SharedPreferences prefs = getSharedPreferences("FocusLockSettings", MODE_PRIVATE);
+
+        // YouTube
+        formatDashboardText(findViewById(R.id.tv_yt_app_timer), prefs.getBoolean("enable_yt_app", true));
+        formatDashboardText(findViewById(R.id.tv_yt_shorts_timer), prefs.getBoolean("enable_yt_shorts", true));
+
+        // Instagram
+        formatDashboardText(findViewById(R.id.tv_ig_app_timer), prefs.getBoolean("enable_ig_app", true));
+        formatDashboardText(findViewById(R.id.tv_ig_shorts_timer), prefs.getBoolean("enable_ig_shorts", true));
+
+        // Facebook
+        formatDashboardText(findViewById(R.id.tv_fb_app_timer), prefs.getBoolean("enable_fb_app", true));
+        formatDashboardText(findViewById(R.id.tv_fb_shorts_timer), prefs.getBoolean("enable_fb_shorts", true));
+    }
+
+    private void formatDashboardText(TextView textView, boolean isEnabled) {
+        if (isEnabled) {
+            // Normal State
+            textView.setAlpha(1.0f);
+            textView.setPaintFlags(textView.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
+        } else {
+            // Disabled State: Cross it out and fade it
+            textView.setAlpha(0.3f); // Even dimmer than the config screen for focus
+            textView.setPaintFlags(textView.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+
+            // Optional: Change the text to show it's OFF
+            String currentText = textView.getText().toString();
+            if (!currentText.contains("[OFF]")) {
+                textView.setText(currentText + " [OFF]");
+            }
+        }
     }
 }
