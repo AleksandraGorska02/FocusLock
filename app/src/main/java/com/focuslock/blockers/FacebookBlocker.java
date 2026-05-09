@@ -17,7 +17,7 @@ public class FacebookBlocker extends BaseBlocker {
     private class FBState {
         boolean isHomeSelected = false;
         boolean isReelsSelected = false;
-        boolean isImmersiveReels = false; // Tracks fullscreen videos
+        boolean isImmersiveReels = false; // Tracks fullscreen videos AND reels
     }
 
     public FacebookBlocker(AccessibilityService service) {
@@ -48,7 +48,6 @@ public class FacebookBlocker extends BaseBlocker {
             inReelsTab = false; // Reset memory when leaving FB
         }
     }
-
     private void checkForReels() {
         AccessibilityNodeInfo root = service.getRootInActiveWindow();
         if (root == null) return;
@@ -56,44 +55,78 @@ public class FacebookBlocker extends BaseBlocker {
         FBState state = new FBState();
         scanTree(root, state);
 
-        // MEMORY & OVERRIDE LOGIC:
-        if (state.isImmersiveReels) {
-            inReelsTab = true; // FORCE Reels mode if the fullscreen viewer is open
-        } else if (state.isHomeSelected) {
-            inReelsTab = false; // User is explicitly on the Home feed
-        } else if (state.isReelsSelected) {
-            inReelsTab = true;  // User is explicitly on the Reels tab
+           if (state.isImmersiveReels) {
+            inReelsTab = true;
+        }
+        else if (state.isReelsSelected) {
+            inReelsTab = true;
+        }
+        else if (state.isHomeSelected) {
+            inReelsTab = false;
         }
 
         isReelsActive = inReelsTab;
     }
-
-    // This scans the screen looking for Facebook's exact navigation buttons
     private void scanTree(AccessibilityNodeInfo node, FBState state) {
         if (node == null) return;
 
-        if (node.isVisibleToUser()) {
-            CharSequence contentDescSeq = node.getContentDescription();
-            if (contentDescSeq != null) {
-                String desc = contentDescSeq.toString().toLowerCase();
+        // Facebook ONLY loads a "SeekBar" when a video is clicked and opened in full screen.
+        // It never appears on the normal scrolling main page.
+        if (node.getClassName() != null && node.getClassName().toString().contains("SeekBar")) {
+            state.isImmersiveReels = true;
+        }
 
-                // 1. Check for Active Navigation Tabs
-                // We use .contains("tab") to ensure we are looking at the bottom menu
-                if (node.isClickable() && node.isSelected()) {
-                    if (desc.contains("home") && desc.contains("tab")) {
+        if (node.isVisibleToUser()) {
+            StringBuilder textToAnalyze = new StringBuilder();
+
+            if (node.getContentDescription() != null) {
+                textToAnalyze.append(node.getContentDescription().toString().toLowerCase()).append(" ");
+            }
+            if (node.getText() != null) {
+                textToAnalyze.append(node.getText().toString().toLowerCase()).append(" ");
+            }
+
+            String trimmedDesc = textToAnalyze.toString().trim();
+
+            if (!trimmedDesc.isEmpty()) {
+
+                // Active Tabs Check
+                if (node.isSelected()) {
+                    if (trimmedDesc.contains("home") || trimmedDesc.contains("główna") || trimmedDesc.contains("aktualności")) {
                         state.isHomeSelected = true;
-                    } else if (desc.contains("reels") && desc.contains("tab")) {
+                    } else if (trimmedDesc.contains("reels") || trimmedDesc.contains("rolki") ||
+                            trimmedDesc.contains("video") || trimmedDesc.contains("wideo") ||
+                            trimmedDesc.contains("watch")) {
                         state.isReelsSelected = true;
                     }
                 }
 
-                // 2. Check for Immersive Viewer Overrides (Fullscreen video)
-                // These are specific tags Facebook puts on the screen only when a Reel is open
-                if (desc.equals("create reel") ||
-                        desc.equals("navigate to your reels profile") ||
-                        desc.equals("tap to show video controls") ||
-                        desc.equals("reels tab details")) {
-                    state.isImmersiveReels = true;
+                // Home Feed Noise Filter
+                boolean isHomeFeedNoise = trimmedDesc.contains("proponowane") ||
+                        trimmedDesc.contains("suggested") ||
+                        trimmedDesc.contains("krótkie filmy");
+
+                if (!isHomeFeedNoise) {
+
+                    if (trimmedDesc.contains("utwórz rolkę") || trimmedDesc.contains("create reel") ||
+                            trimmedDesc.contains("elementy sterujące") || trimmedDesc.contains("video controls") ||
+                            trimmedDesc.contains("przesuń w górę") || trimmedDesc.contains("swipe up") ||
+                            trimmedDesc.contains("oś czasu wideo") || trimmedDesc.contains("video timeline") ||
+                            trimmedDesc.contains("rolka użytkownika") || trimmedDesc.contains("reel by") ||
+                            trimmedDesc.contains("audio użyte w") || trimmedDesc.contains("audio used in") ||
+                            trimmedDesc.contains("ustawienia wideo") || trimmedDesc.contains("video settings") ||
+
+
+                            // We use .equals("zapisz") so it doesn't accidentally trigger
+                            // if someone types the word "zapisz" in a normal post description.
+                            trimmedDesc.equals("zapisz") || trimmedDesc.equals("save") ||
+                            trimmedDesc.contains("zapisz rolkę") || trimmedDesc.contains("save reel") ||
+                            trimmedDesc.contains("remiks") || trimmedDesc.contains("remix") ||
+                            trimmedDesc.contains("oryginalny dźwięk") || trimmedDesc.contains("original audio") ||
+                            trimmedDesc.contains("kliknij dwukrotnie") || trimmedDesc.contains("double tap")) {
+
+                        state.isImmersiveReels = true;
+                    }
                 }
             }
         }
@@ -103,7 +136,6 @@ public class FacebookBlocker extends BaseBlocker {
             scanTree(node.getChild(i), state);
         }
     }
-
     @Override
     public void onSecondTick() {
         if (isAppActive) {
