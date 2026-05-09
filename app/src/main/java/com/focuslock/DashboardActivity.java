@@ -2,8 +2,12 @@ package com.focuslock;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -31,22 +35,36 @@ public class DashboardActivity extends AppCompatActivity {
         updateTimers();
     }
     private void showPasswordDialog() {
-        // 1. Create an input field for the password
-        final EditText input = new EditText(this);
-        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        input.setHint("Enter Master Password");
+        // 1. Inflate the custom layout
+        LayoutInflater inflater = getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_password, null);
 
-        // 2. Build the Alert Dialog
-        new AlertDialog.Builder(this)
-                .setTitle("Security Check")
-                .setMessage("Enter your password to change settings.")
-                .setView(input) // Add the input field to the dialog
-                .setPositiveButton("Unlock", (dialog, which) -> {
-                    String enteredPassword = input.getText().toString();
-                    verifyPassword(enteredPassword);
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+        // 2. Find the views inside the custom layout
+        EditText input = dialogView.findViewById(R.id.et_dialog_password);
+        Button btnCancel = dialogView.findViewById(R.id.btn_dialog_cancel);
+        Button btnUnlock = dialogView.findViewById(R.id.btn_dialog_unlock);
+
+        // 3. Build the Alert Dialog with the custom view
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        // Make the default Alert Dialog background transparent so the pixel_box_bg is visible
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        // 4. Set click listeners for the custom buttons
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        btnUnlock.setOnClickListener(v -> {
+            String enteredPassword = input.getText().toString();
+            verifyPassword(enteredPassword);
+            dialog.dismiss();
+        });
+
+        // 5. Show the dialog
+        dialog.show();
     }
     private void verifyPassword(String enteredPassword) {
         SharedPreferences prefs = getSharedPreferences("FocusLockSettings", MODE_PRIVATE);

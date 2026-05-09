@@ -3,5 +3,10 @@
     <style name="Base.Theme.FocusLock" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <!-- Sets the background color of the status bar to black -->
+        <item name="android:statusBarColor">#000000</item>
+
+        <!-- Ensures the clock and battery icons stay white (light) so you can see them -->
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

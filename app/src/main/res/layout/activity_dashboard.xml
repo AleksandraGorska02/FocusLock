@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#000000"
     android:padding="20dp">
 
     <LinearLayout
@@ -9,82 +11,107 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Title -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:text="Daily Usage"
-            android:textSize="30sp"
+            android:layout_marginBottom="32dp"
+            android:text="DAILY USAGE"
+            android:textColor="#FFFFFF"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:letterSpacing="0.1"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
+        <!-- Instagram -->
         <TextView
             android:id="@+id/tv_ig_app_timer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Instagram: 0 / 30 min"
-            android:textSize="18sp"
+            android:text="Instagram:  0 / 30 min"
+            android:textColor="#E0E0E0"
+            android:fontFamily="monospace"
+            android:textSize="16sp"
             android:padding="16dp"
-            android:background="#EEE"
+            android:background="@drawable/pixel_box_bg"
             android:layout_marginBottom="8dp"/>
 
         <TextView
             android:id="@+id/tv_ig_shorts_timer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="IG Shorts: 0 / 15 min"
-            android:textSize="18sp"
+            android:text="IG Shorts:  0 / 15 min"
+            android:textColor="#A0A0A0"
+            android:fontFamily="monospace"
+            android:textSize="14sp"
             android:padding="16dp"
-            android:background="#EEE"
+            android:background="@drawable/pixel_box_bg"
             android:layout_marginBottom="24dp"/>
 
+        <!-- YouTube -->
         <TextView
             android:id="@+id/tv_yt_app_timer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="YouTube: 0 / 60 min"
-            android:textSize="18sp"
+            android:text="YouTube:    0 / 60 min"
+            android:textColor="#E0E0E0"
+            android:fontFamily="monospace"
+            android:textSize="16sp"
             android:padding="16dp"
-            android:background="#EEE"
+            android:background="@drawable/pixel_box_bg"
             android:layout_marginBottom="8dp"/>
 
         <TextView
             android:id="@+id/tv_yt_shorts_timer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="YT Shorts: 0 / 20 min"
-            android:textSize="18sp"
+            android:text="YT Shorts:  0 / 20 min"
+            android:textColor="#A0A0A0"
+            android:fontFamily="monospace"
+            android:textSize="14sp"
             android:padding="16dp"
-            android:background="#EEE"
+            android:background="@drawable/pixel_box_bg"
             android:layout_marginBottom="24dp"/>
 
+        <!-- Facebook -->
         <TextView
             android:id="@+id/tv_fb_app_timer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Facebook: 0 / 30 min"
-            android:textSize="18sp"
+            android:text="Facebook:   0 / 30 min"
+            android:textColor="#E0E0E0"
+            android:fontFamily="monospace"
+            android:textSize="16sp"
             android:padding="16dp"
-            android:background="#EEE"
+            android:background="@drawable/pixel_box_bg"
             android:layout_marginBottom="8dp"/>
 
         <TextView
             android:id="@+id/tv_fb_shorts_timer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="FB Shorts: 0 / 10 min"
-            android:textSize="18sp"
+            android:text="FB Shorts:  0 / 10 min"
+            android:textColor="#A0A0A0"
+            android:fontFamily="monospace"
+            android:textSize="14sp"
             android:padding="16dp"
-            android:background="#EEE"/>
+            android:background="@drawable/pixel_box_bg"/>
 
+        <!-- Action Button -->
         <Button
             android:id="@+id/btn_reconfigure"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="Modify Limits"
-            android:backgroundTint="#D32F2F"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"/>
+            android:layout_marginTop="40dp"
+            android:padding="16dp"
+            android:text="[ MODIFY LIMITS ]"
+            android:fontFamily="monospace"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:cornerRadius="0dp" /> <!-- Sets strict blocky corners -->
 
     </LinearLayout>
 </ScrollView>

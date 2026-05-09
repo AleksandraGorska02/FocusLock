@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Deep black interior -->
+    <solid android:color="#000000" />
+
+    <!-- Hard grey border to match the pixel lines on the lock -->
+    <stroke
+        android:width="2dp"
+        android:color="#4A4A4A" />
+
+    <!-- 0dp keeps it perfectly rectangular and blocky -->
+    <corners android:radius="0dp" />
+</shape>
